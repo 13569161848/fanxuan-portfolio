@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fan Xuan · 个人作品集</title>
+<meta name="description" content="樊萱，工商管理硕士在读，电商运营方向。">
+<style>
+:root{
+  --ink:#263d2b;--muted:#687864;--gold:#5c8752;--hero-gold:#dcefc8;--line:rgba(74,116,67,.17);
+  --panel:rgba(255,255,255,.72);--panel2:rgba(250,255,246,.86);--green:#42693e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;background:#f0f7e8;color:var(--ink);line-height:1.75;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:flex-end;padding:20px clamp(20px,5vw,64px);transition:.35s;background:linear-gradient(180deg,rgba(28,55,32,.22),transparent);color:#f5fff0}
+nav.scrolled{background:rgba(244,250,238,.90);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding-top:12px;padding-bottom:12px;color:var(--ink)}
+.logo{font-family:Georgia,"Times New Roman",serif;font-size:22px;letter-spacing:.08em}
+.navlinks{display:flex;gap:20px;font-size:13.5px;color:rgba(245,255,240,.90);white-space:nowrap}
+.navlinks a:hover{color:#fff}
+nav.scrolled .navlinks{color:#4f6b4b}
+nav.scrolled .navlinks a:hover{color:#477b42}
+.menu{display:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.55);color:#fff;width:42px;height:42px;border-radius:50%;font-size:18px}
+nav.scrolled .menu{background:rgba(255,255,255,.42);border-color:rgba(74,116,67,.24);color:#31552f}
+.wechat-guide{display:none;position:fixed;left:0;right:0;top:0;z-index:60;align-items:center;justify-content:space-between;gap:14px;padding:11px 18px;background:rgba(20,48,28,.94);color:#f4fbea;font-size:13px;line-height:1.5;box-shadow:0 6px 20px rgba(16,36,20,.18)}
+.wechat-guide.show{display:flex}
+.wechat-guide strong{font-weight:700;color:#e7f5d5;white-space:nowrap}
+.wechat-guide span{flex:1}
+.wechat-guide .guide-arrow{flex:0 0 auto;font-size:18px;color:#dff2c9}
+body.wechat-open #nav{top:46px}
+@media(max-width:600px){.wechat-guide{font-size:12px;padding:10px 14px}.wechat-guide strong{font-size:12px}}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;color:#f5fff0}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 34%;z-index:1;cursor:default;background:transparent;opacity:0;transition:opacity .35s ease;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hero-video.ready{opacity:1}
+.hero-poster{position:absolute;inset:0;z-index:0;background-color:#244331;background-size:cover;background-position:center 34%;background-image:url('assets/remote/01-3536a4a30881.jpg')}
+.hero-shade{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 72% 64% at 50% 43%,rgba(239,255,226,.03),rgba(28,55,32,.22) 64%,rgba(24,49,28,.43)),linear-gradient(180deg,rgba(229,246,215,.20),transparent 34%,rgba(20,43,24,.30))}
+.hero-inner{position:relative;z-index:2;width:min(1120px,calc(100% - 40px));margin:auto;text-align:center;padding:120px 0 90px;text-shadow:0 2px 18px rgba(18,45,24,.55)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--hero-gold);margin-bottom:22px}
+.kicker:before,.kicker:after{content:"";width:34px;height:1px;background:var(--hero-gold);opacity:.8}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(58px,10vw,128px);line-height:1.02;letter-spacing:-.045em;margin-bottom:12px}
+.hero-sub{font-size:clamp(16px,2vw,21px);letter-spacing:.08em;color:#f1fbe9;margin-bottom:24px}
+.hero-desc{max-width:720px;margin:0 auto 34px;color:rgba(245,255,240,.92);font-size:16px}
+.hero-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font-size:15px;transition:.25s;border:1px solid transparent}
+.btn-primary{background:#e2f2d2;color:#142819;font-weight:600}
+.btn-primary:hover{transform:translateY(-2px);background:#effbe4}
+.btn-ghost{border-color:rgba(255,255,255,.62);color:#f7fff2;backdrop-filter:blur(8px);background:rgba(39,76,42,.16)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+section{padding:96px 0}
+#internships{background:linear-gradient(180deg,#f0f7e8,#e4efd8)}
+#work{background:#f7fcf1}
+#ai-works{background:linear-gradient(180deg,#f7fcf1,#e9f3df)}
+#projects{background:#f4faee}
+#skills{background:linear-gradient(180deg,#eaf4df,#f4faee)}
+#about{background:#f4faee}
+.sec-head{margin-bottom:44px}
+.sec-no{font-family:Georgia,serif;color:var(--gold);letter-spacing:.18em;font-size:13px;display:block;margin-bottom:10px}
+.sec-title{font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(32px,4.5vw,54px);font-weight:400;line-height:1.2}
+.title-with-illustration{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:nowrap}
+.title-with-illustration .sec-title{margin:0;flex:0 0 auto}
+.title-with-illustration>img{margin-left:auto}
+.title-flower{width:clamp(205px,27vw,360px);height:auto;flex:0 0 auto;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(74,116,67,.12))}
+.title-stream{width:clamp(190px,27vw,350px);height:auto;flex:0 0 auto;pointer-events:none;filter:drop-shadow(0 9px 15px rgba(54,91,49,.12))}
+.title-curtain{width:clamp(150px,21vw,250px);flex:0 0 auto;pointer-events:none;filter:drop-shadow(0 10px 16px rgba(54,91,49,.11));mix-blend-mode:multiply;opacity:.92;transform-origin:50% 12%;animation:curtainSway 6.5s ease-in-out infinite alternate}
+@keyframes curtainSway{from{transform:rotate(-.7deg) translateX(-2px)}to{transform:rotate(.8deg) translateX(2px)}}
+@media(prefers-reduced-motion:reduce){.title-curtain{animation:none}}
+.title-with-illustration .sec-note{flex-basis:100%;margin-top:14px}
+.sec-note{color:var(--muted);margin-top:14px;max-width:760px}
+.timeline{display:grid;gap:22px}
+.exp{position:relative;isolation:isolate;overflow:hidden;background-size:cover;background-position:center;border:1px solid rgba(255,255,255,.72);border-radius:24px;padding:28px;transition:.25s;box-shadow:0 18px 48px rgba(54,91,49,.10)}
+.exp:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(250,255,246,.74),rgba(241,249,234,.64));backdrop-filter:blur(.6px)}
+.exp>*{position:relative;z-index:2}
+.exp:hover{border-color:rgba(92,135,82,.38);transform:translateY(-2px);box-shadow:0 22px 58px rgba(54,91,49,.16)}
+.exp-work{background-image:url('assets/remote/02-d7605d6e2574.jpg');background-position:center 45%}
+.exp-green{background-image:url('assets/remote/03-d6420c6d473c.jpg');background-position:center 42%}
+.exp-blue{background-image:url('assets/remote/04-37a0468ba29d.jpg');background-position:center 42%}
+.exp-purple{background-image:url('assets/remote/05-d425262480c0.jpg');background-position:center 42%}
+.exp-top{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:12px}
+.exp h3{font-size:21px;font-weight:650}
+.exp .role{display:none}
+.date{white-space:nowrap;color:#71806c;font-size:13px;padding-top:4px}
+.exp p{color:#455842;margin:12px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{font-size:12.5px;color:#416d3b;background:rgba(250,255,246,.66);border:1px solid rgba(92,135,82,.28);border-radius:999px;padding:5px 11px}
+details{margin-top:18px;border-top:1px solid rgba(74,116,67,.15);padding-top:14px}
+summary{cursor:pointer;color:#4f8047;font-size:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+details ul{margin:14px 0 0 20px;color:#455842}
+details li{margin:8px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:22px;padding:26px;min-height:230px;box-shadow:0 16px 42px rgba(54,91,49,.07)}
+.card h3{font-size:19px;margin-bottom:14px;color:#385f34}
+.card li{margin:9px 0;color:#455842;list-style:none;padding-left:17px;position:relative}
+.card li:before{content:"";position:absolute;left:0;top:12px;width:6px;height:6px;border-radius:50%;background:#76a568}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.film-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,4.2vw,34px);max-width:760px;margin:0 auto}
+.film-bubble{position:relative;aspect-ratio:1/1;width:100%;padding:0;border:0;border-radius:50%;overflow:hidden;cursor:pointer;background:#c9dabb;box-shadow:0 14px 30px rgba(45,79,43,.18);transition:transform .25s ease,box-shadow .25s ease}
+.film-bubble:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 20px 42px rgba(45,79,43,.26)}
+.film-bubble:focus-visible{outline:3px solid rgba(92,135,82,.55);outline-offset:4px}
+.film-bubble img{width:100%;height:100%;object-fit:cover;display:block}
+.film-bubble::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.02) 38%,rgba(0,0,0,.72) 100%);pointer-events:none}
+.film-play{position:absolute;z-index:2;top:50%;left:50%;width:clamp(38px,9vw,58px);height:clamp(38px,9vw,58px);transform:translate(-50%,-50%);border-radius:50%;background:rgba(28,28,28,.42);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(5px);display:grid;place-items:center;pointer-events:none}
+.film-play::before{content:"";width:0;height:0;border-top:clamp(7px,1.8vw,11px) solid transparent;border-bottom:clamp(7px,1.8vw,11px) solid transparent;border-left:clamp(11px,2.7vw,17px) solid #fff;margin-left:4px}
+.film-text{position:absolute;z-index:2;left:8%;right:8%;bottom:12%;color:#fff;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.5);pointer-events:none}
+.film-title{display:block;font-size:clamp(12px,3.3vw,18px);font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.film-duration{display:block;margin-top:4px;font-size:clamp(11px,2.8vw,15px);font-weight:500;opacity:.92}
+.video-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(18,35,20,.84);backdrop-filter:blur(10px)}
+.video-modal.open{display:flex}
+.modal-card{width:min(920px,100%);background:#102014;border:1px solid rgba(255,255,255,.12);border-radius:24px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.42)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 18px;color:#fff}
+.modal-title{font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modal-close{flex:0 0 auto;width:36px;height:36px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.modal-video{display:block;width:100%;max-height:76vh;background:#000}
+@media(max-width:480px){.film-grid{gap:14px}.film-text{bottom:10%}.film-play{width:38px;height:38px}}
+.case{position:relative;margin-top:24px;padding:30px;background:linear-gradient(145deg,#f5fbec,#e2efd5);border:1px solid rgba(92,135,82,.25);border-radius:26px;box-shadow:0 18px 50px rgba(54,91,49,.10)}
+.case-meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin:16px 0 20px;color:#687864;font-size:14px}
+.case-meta b{color:#31552f;font-weight:600}
+.case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px;position:relative;z-index:1;padding-right:170px}
+.case details{position:relative;z-index:2}
+@media(max-width:760px){.case-grid{padding-right:0}}
+@media(max-width:480px){.case{padding:24px 20px}}
+.case-block{background:rgba(255,255,255,.58);border:1px solid rgba(74,116,67,.15);border-radius:16px;padding:18px}
+.case-block h4{color:#4f8047;font-size:15px;margin-bottom:8px}
+.case-block p{font-size:14px;color:#455842}
+.case{overflow:hidden}
+.ai-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap}
+.ai-title-row .sec-title{margin:0;flex:0 0 auto}
+.ai-sticker{position:relative;width:clamp(86px,10vw,132px);aspect-ratio:422/566;flex:0 0 auto;margin-left:auto;pointer-events:none;filter:drop-shadow(0 9px 16px rgba(54,91,49,.14))}
+.ai-sticker img{position:absolute;inset:0;width:100%;height:100%}
+.ai-sticker .sticker-bfly{animation:bflyFloat 5s ease-in-out infinite alternate}
+@keyframes bflyFloat{from{transform:translate(-6px,-5px) rotate(-2deg)}to{transform:translate(7px,6px) rotate(2.5deg)}}
+@media(max-width:860px){.title-with-illustration{flex-wrap:wrap}.title-with-illustration>img{margin-left:auto;max-width:46vw}.ai-title-row{flex-wrap:wrap}.ai-sticker{width:88px}}
+@media(max-width:480px){.title-flower,.title-stream,.title-curtain{width:clamp(105px,36vw,150px)}.ai-sticker{width:72px}}
+@media(prefers-reduced-motion:reduce){.sticker-bfly{animation:none}}
+.about-grid{display:block;max-width:860px}
+.about-copy p{color:#5d503f;margin-bottom:16px}
+#about{position:relative;isolation:isolate;padding:96px 0;overflow:hidden;background:#e9f4df}
+.about-bg{position:absolute;inset:-5%;z-index:-2;background:url('assets/remote/06-04aaefd0118e.jpg') center/cover no-repeat;animation:aboutBreeze 8s ease-in-out infinite alternate;will-change:transform}
+.about-bg:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 72% 58%,rgba(255,255,255,.18),transparent 28%),linear-gradient(105deg,transparent 40%,rgba(255,255,255,.10) 52%,transparent 64%);animation:catLight 6s ease-in-out infinite alternate}
+#about::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(250,255,244,.22) 0%,rgba(250,255,244,.10) 38%,rgba(250,255,244,.02) 72%,rgba(250,255,244,0) 100%)}
+@keyframes aboutBreeze{from{transform:scale(1.045) translate3d(-.5%,-.25%,0) rotate(-.12deg)}to{transform:scale(1.085) translate3d(.55%,.3%,0) rotate(.12deg)}}
+@keyframes catLight{from{opacity:.35;transform:translateX(-2%)}to{opacity:.8;transform:translateX(3%)}}
+#about .wrap{max-width:1120px}
+#about .sec-no,#about .sec-title,#about .about-block h3,#about .about-block p{color:#24422b}
+#about .sec-title{text-shadow:0 2px 18px rgba(255,255,255,.65)}
+.about-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:920px}
+.about-block{padding:24px 24px 22px;border:1px solid rgba(255,255,255,.42);border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.20));box-shadow:0 14px 36px rgba(54,91,49,.06);backdrop-filter:blur(12px) saturate(1.05);-webkit-backdrop-filter:blur(12px) saturate(1.05)}
+.about-block h3{font-family:Georgia,"Noto Serif SC",serif;font-size:23px;font-weight:700;margin-bottom:16px;letter-spacing:.03em;color:#24422b;text-shadow:0 1px 10px rgba(255,255,255,.65)}
+.about-block p{font-size:14px;line-height:1.8;margin-bottom:0;color:rgba(36,66,43,.86)!important;text-shadow:none}
+.about-block .field{font-weight:700;color:#18351f!important}
+.skill-group{margin-top:14px}
+.skill-group + .skill-group{margin-top:16px;padding-top:14px;border-top:1px solid rgba(52,91,56,.10)}
+.skill-group h4{margin:0 0 9px;font-size:13px;font-weight:700;color:#4e7a46;letter-spacing:.04em;text-shadow:0 1px 8px rgba(255,255,255,.55)}
+.about-block .soft-tags,.about-block .tool-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:0}
+.about-block .soft-tags span,.about-block .tool-list span{padding:6px 11px;border:1px solid rgba(255,255,255,.46);border-radius:999px;background:rgba(255,255,255,.34);color:#284a30;font-size:13px;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#travel{background:linear-gradient(180deg,#f4faee,#edf6e3)}
+.travel-head{text-align:left;margin-bottom:42px}
+.travel-title-row{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:20px;margin:12px 0 10px}
+.travel-title-row:before{content:"";width:clamp(42px,8vw,118px);height:1px;background:rgba(53,86,54,.52)}
+.travel-title-row:after{display:none}
+.travel-title-row h2{font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(28px,4vw,42px);font-weight:500;letter-spacing:.08em;color:#29472f;white-space:nowrap}
+.travel-bridge{position:absolute;right:clamp(0px,3vw,42px);top:-112px;width:clamp(210px,24vw,330px);height:auto;z-index:0;pointer-events:none;opacity:.94;filter:drop-shadow(0 12px 18px rgba(54,91,49,.10))}
+.travel-title-row h2{position:relative;z-index:1}
+.travel-carousel{position:relative;margin-top:8px}
+.travel-viewport{display:flex;align-items:center;gap:clamp(14px,2.2vw,28px);overflow-x:auto;overflow-y:hidden;padding:34px max(4vw,calc(50% - 205px)) 24px;scrollbar-width:thin;scrollbar-color:rgba(83,132,72,.55) transparent;cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;perspective:1100px}
+.travel-viewport.dragging{cursor:grabbing;scroll-behavior:auto;user-select:none}
+.travel-viewport::-webkit-scrollbar{height:6px}
+.travel-viewport::-webkit-scrollbar-track{background:rgba(74,116,67,.10);border-radius:999px}
+.travel-viewport::-webkit-scrollbar-thumb{background:rgba(83,132,72,.50);border-radius:999px}
+.travel-card{flex:0 0 clamp(210px,24vw,280px);overflow:hidden;background:rgba(255,255,255,.78);border:1px solid rgba(74,116,67,.16);border-radius:16px;box-shadow:0 14px 34px rgba(54,91,49,.10);transform:scale(.82) translateZ(-24px);opacity:.46;filter:saturate(.72) blur(.35px);transition:transform .32s cubic-bezier(.22,.8,.28,1),opacity .32s ease,filter .32s ease,box-shadow .32s ease,border-color .32s ease;transform-origin:center center;will-change:transform,opacity,filter}
+.travel-card.is-center{transform:scale(1) translateZ(0);opacity:1;filter:saturate(1) blur(0);border-color:rgba(74,116,67,.30);box-shadow:0 24px 58px rgba(54,91,49,.22)}
+.travel-card:hover:not(.is-center){transform:scale(.88) translateZ(-12px);opacity:.72}
+.travel-card.is-center:hover{transform:translateY(-5px) scale(1.015);box-shadow:0 30px 64px rgba(54,91,49,.26)}
+.travel-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;pointer-events:none}
+.travel-city{padding:15px 10px 17px;text-align:center;font-size:17px;font-weight:650;letter-spacing:.08em;color:#31552f}
+.travel-card:not(.is-center) .travel-city{color:#6e8069}
+.travel-hint{margin-top:10px;text-align:left;color:#71806c;font-size:12.5px;letter-spacing:.04em}
+.project-vine{position:absolute;top:-58px;right:-34px;width:clamp(140px,18vw,230px);height:auto;z-index:0;pointer-events:none;opacity:.92;filter:drop-shadow(0 12px 18px rgba(54,91,49,.12))}
+#projects .wrap{position:relative}
+#projects .sec-head{position:relative;z-index:1;padding-right:180px}
+#education{position:relative;isolation:isolate;padding:96px 0;overflow:hidden;background:#e7f1d9}
+.education-bg{position:absolute;inset:-5%;z-index:-2;background:url('assets/remote/07-9b3b8e20db61.jpg') center/cover no-repeat;animation:educationBreeze 7s ease-in-out infinite alternate;will-change:transform}
+.education-bg:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 76% 66%,rgba(255,255,255,.16),transparent 27%),linear-gradient(110deg,transparent 35%,rgba(255,255,255,.12) 50%,transparent 65%);animation:catLight 5.5s ease-in-out infinite alternate}
+#education:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(250,255,244,.38) 0%,rgba(250,255,244,.20) 38%,rgba(250,255,244,.05) 72%,rgba(250,255,244,0) 100%)}
+@keyframes educationBreeze{from{transform:scale(1.035) translate3d(-.6%,-.3%,0) rotate(-.12deg)}to{transform:scale(1.07) translate3d(.6%,.35%,0) rotate(.12deg)}}
+#education .sec-no,#education .sec-title{color:#24422b}
+#education .sec-title{text-shadow:0 2px 18px rgba(255,255,255,.72)}
+.edu-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1080px;align-items:stretch}
+.edu-card{display:flex;flex-direction:column;padding:26px 26px 24px;border:1px solid rgba(255,255,255,.42);border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.38),rgba(255,255,255,.22));box-shadow:0 14px 36px rgba(54,91,49,.08);backdrop-filter:blur(12px) saturate(1.05);-webkit-backdrop-filter:blur(12px) saturate(1.05)}
+.edu-card h3{font-family:Georgia,"Noto Serif SC",serif;font-size:23px;font-weight:700;margin:0 0 14px;letter-spacing:.03em;color:#24422b;text-shadow:0 1px 10px rgba(255,255,255,.65)}
+.school-item{padding:0 0 16px;border-bottom:1px solid rgba(52,91,56,.12);margin-bottom:17px}
+.school-item h4{font-size:17px;line-height:1.5;color:#24422b;margin:0;font-weight:700}
+.school-item p{font-size:13.5px;line-height:1.7;color:rgba(36,66,43,.78);margin:5px 0 0}
+.course-label{font-size:13px;font-weight:700;color:#4e7a46;letter-spacing:.04em;margin:0 0 10px}
+.course-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
+.course-tags span{padding:7px 12px;border:1px solid rgba(255,255,255,.46);border-radius:999px;background:rgba(255,255,255,.36);color:#284a30;font-size:13px;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.contact{text-align:center;background:radial-gradient(circle at 50% 25%,rgba(238,250,226,.96),rgba(220,239,207,.95) 58%,rgba(242,248,234,.98) 100%)}
+.contact .wrap{position:relative}
+.contact-portrait{width:148px;height:148px;margin:0 auto 24px;border-radius:50%;overflow:hidden;border:5px solid rgba(255,255,255,.88);box-shadow:0 16px 36px rgba(54,91,49,.20);background:#fff;object-fit:cover;object-position:center 18%}
+.contact h2{font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(34px,5vw,58px);font-weight:400;margin-bottom:16px;color:#284a30}
+.contact p{color:#586953;max-width:620px;margin:0 auto 30px}
+.contact-layout{position:relative;display:flex;align-items:flex-end;justify-content:flex-start;gap:28px;min-height:250px;text-align:left}
+.contact-cards{display:flex;justify-content:flex-start;gap:16px;flex-wrap:wrap;position:relative;z-index:2;flex:1 1 auto;max-width:680px;padding-bottom:18px}
+.contact-card{display:flex;align-items:center;gap:12px;padding:16px 22px;border:1px solid rgba(74,116,67,.20);border-radius:999px;background:rgba(255,255,255,.68);font-size:15px;color:#284a30}
+.lily-wrap{position:absolute;right:16px;bottom:0;width:196px;aspect-ratio:1576/2660;pointer-events:none;z-index:0}
+.lily-flower{display:block;width:100%;height:100%;object-fit:contain;transform-origin:50% 86%;animation:lilySway 5.5s ease-in-out infinite alternate;filter:drop-shadow(0 10px 18px rgba(70,80,50,.16))}
+@keyframes lilySway{from{transform:rotate(-1.6deg) translateX(-2px)}to{transform:rotate(1.8deg) translateX(2px)}}
+@media(max-width:640px){.contact-layout{min-height:190px;gap:12px}.lily-wrap{width:122px;right:10px}.contact-cards{max-width:calc(100% - 126px);padding-bottom:10px;gap:10px}.contact-card{padding:12px 15px;font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){.lily-flower,.education-bg,.about-bg,.education-bg:after,.about-bg:after{animation:none}.travel-card{transition:none}.travel-card:hover:not(.is-center){transform:scale(.82) translateZ(-24px)}}
+footer{padding:34px 0 44px;text-align:center;color:#71806c;font-size:13px;border-top:1px solid rgba(74,116,67,.14);background:#edf6e3}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:860px){
+  .navlinks{display:none;position:absolute;top:68px;left:16px;right:16px;flex-direction:column;gap:16px;padding:20px;border:1px solid var(--line);border-radius:18px;background:rgba(244,250,238,.97);color:var(--ink)}
+  .navlinks.open{display:flex}.menu{display:block}
+  section{padding:72px 0}.grid3,.projects,.about-grid,.case-grid,.edu-grid{grid-template-columns:1fr}
+  .travel-viewport{padding-left:calc(50% - 124px);padding-right:calc(50% - 124px);gap:14px}
+  .travel-card{flex-basis:248px}
+  .travel-title-row{gap:12px}.travel-title-row:before{width:34px}
+  .travel-bridge{right:-8px;top:-86px;width:185px;opacity:.86}
+  .project-vine{top:-34px;right:-16px;width:145px;opacity:.78}
+  #projects .sec-head{padding-right:120px}
+  #education{padding:76px 0;background-position:center center}
+  #education:before{background:linear-gradient(180deg,rgba(250,255,244,.38) 0%,rgba(250,255,244,.52) 100%)}
+  .edu-stack{grid-template-columns:1fr;gap:18px;max-width:650px}
+  .edu-card{padding:22px 20px;background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.26))}
+  .course-tags{margin-top:0}
+  #about{padding:76px 0;background-position:center center}
+  #about::before{background:linear-gradient(180deg,rgba(250,255,244,.18) 0%,rgba(250,255,244,.30) 100%)}
+  .about-stack{grid-template-columns:1fr;gap:18px;max-width:650px}.about-block{padding:22px 20px;background:linear-gradient(135deg,rgba(255,255,255,.38),rgba(255,255,255,.23))}
+  .hero-inner{padding-top:112px}.hero-desc{font-size:15px}
+  .exp-top,.edu-card-top{flex-direction:column}.date,.edu-card span{padding:0}
+  .edu-card{padding:24px 20px}
+  .campus-item-head{flex-direction:column;gap:5px}
+}
+@media(max-width:480px){.travel-viewport{padding-left:calc(50% - 88px);padding-right:calc(50% - 88px);gap:12px}.travel-card{flex-basis:176px}.travel-city{font-size:14px;padding:12px 4px 14px}.project-vine{width:108px;top:-26px;right:-10px}#projects .sec-head{padding-right:76px}.travel-bridge{right:-12px;top:-72px;width:142px;opacity:.82}#education{padding-bottom:52px}.edu-card{padding:20px 18px}.course-tags span{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wechat-guide" id="wechatGuide" role="note">
+  <span>点击右上角 <strong>···</strong>，选择<strong>“在浏览器打开”</strong>，可获得更完整的浏览与视频播放体验。</span>
+  <span class="guide-arrow" aria-hidden="true">↗</span>
+</div>
+<nav id="nav">
+  <button class="menu" id="menu" aria-label="打开菜单">☰</button>
+  <div class="navlinks" id="navlinks">
+    <a href="#home">首页</a><a href="#education">教育</a><a href="#work">工作</a><a href="#internships">实习</a><a href="#ai-works">AI 作品</a><a href="#projects">精选项目</a><a href="#travel">旅行足迹</a><a href="#about">关于我</a><a href="#contact">联系</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-poster" aria-hidden="true"></div>
+  <video id="heroVideo" class="hero-video" autoplay muted loop playsinline webkit-playsinline x5-playsinline disablepictureinpicture controlslist="nodownload noremoteplayback noplaybackrate" preload="auto" poster="./assets/hero/hero-poster.jpg" oncontextmenu="return false">
+    <source src="./assets/hero/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <div class="kicker">个人作品集</div>
+    <h1>Fan Xuan</h1>
+    <div class="hero-sub">工商管理硕士在读｜电商运营｜2028 年毕业</div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#education">查看我的经历</a>
+      <a class="btn btn-ghost" href="#contact">联系我</a>
+    </div>
+  </div>
+
+</header>
+
+<main>
+<section id="education">
+  <div class="education-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">01 / EDUCATION</span><div class="title-with-illustration"><h2 class="sec-title">教育背景</h2><img class="title-flower" src="assets/remote/08-a7b75dad6b05.jpg" alt="水彩白色花丛" loading="lazy"></div></div>
+    <div class="edu-stack reveal">
+      <article class="edu-card">
+        <h3>河南财经政法大学</h3>
+        <div class="school-item">
+          <h4>国际经济与贸易 · 本科</h4>
+        </div>
+        <p class="course-label">主修课程</p>
+        <div class="course-tags">
+          <span>国际营销学</span>
+          <span>零售物流与供应链管理</span>
+          <span>ERP 沙盘模拟训练</span>
+          <span>统计学</span>
+          <span>会计学</span>
+          <span>Python 程序设计</span>
+          <span>管理学</span>
+        </div>
+      </article>
+
+      <article class="edu-card">
+        <h3>中国石油大学（北京）</h3>
+        <div class="school-item">
+          <h4>工商管理专业 · 研究生</h4>
+        </div>
+        <p class="course-label">主修课程</p>
+        <div class="course-tags">
+          <span>供应链管理</span>
+          <span>营销管理</span>
+          <span>战略管理</span>
+          <span>AI 场景化应用与决策</span>
+          <span>管理信息系统</span>
+          <span>财务会计</span>
+          <span>项目管理等</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">02 / WORK EXPERIENCE</span><div class="title-with-illustration"><h2 class="sec-title">工作经历</h2><img class="title-stream" src="assets/remote/09-28a166b581bf.jpg" alt="浅绿水彩常春藤与小黄花" loading="lazy"></div><p class="sec-note">三年跨境物流一线经验，独立跟进完整订单链路，负责多方协调、异常处理与客诉沟通。</p></div>
+    <div class="timeline">
+      <article class="exp exp-work reveal">
+        <div class="exp-top"><div><h3>上海天石国际货运代理有限公司 · 跨境物流专员</h3></div><div class="date">2023.03 – 2026.02</div></div>
+        <div class="tags"><span class="tag">订单跟进</span><span class="tag">单证制作</span><span class="tag">异常处理</span></div>
+        <details><summary>查看详情</summary><ul>
+          <li>统筹供应链上下游，联动出货方、船运、仓储等端口，实时监控履约动态，跟进整箱 / 拼箱海运全流程操作。</li>
+          <li>负责海运全套单证制作、审核与归档，包括提单、发票、箱单、报关资料等，完成账单制作、对账及回款跟进。</li>
+          <li>高效应对海关查验、舱位变动、船期延误等突发事件，及时联动多方沟通制定解决方案，保障月度 100 余票订单零延误。</li>
+        </ul></details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="internships">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">03 / INTERNSHIP</span><div class="title-with-illustration"><h2 class="sec-title">实习经历</h2><img class="title-curtain" src="assets/remote/10-3f713507779c.jpg" alt="浅绿帷帐与粉花装饰" loading="lazy"></div><p class="sec-note">三段运营实习，覆盖用户研究、内容运营、商品运营、页面优化与反馈闭环。</p></div>
+    <div class="timeline">
+      <article class="exp exp-green reveal">
+        <div class="exp-top"><div><h3>智联招聘 · 产品运营</h3></div><div class="date">2026.06 – 2026.09</div></div>
+        <div class="tags"><span class="tag">用户研究</span><span class="tag">内容运营</span><span class="tag">数据复盘</span></div>
+        <details><summary>查看详情</summary><ul>
+          <li>挖掘 C 端用户诉求，收集用户反馈，调研招聘赛道竞品动态与行业信息，输出用户研究与竞品分析报告，支撑产品功能迭代。</li>
+          <li>负责社交媒体账号日常内容运营，独立完成选题策划、文案撰写、素材排版与发布工作，提高账号曝光与用户互动。</li>
+          <li>使用 VLOOKUP 对用户行为、活动转化等数据做多维度数据统计，输出运营报表，为运营决策提供数据支撑。</li>
+        </ul></details>
+      </article>
+
+      <article class="exp exp-blue reveal">
+        <div class="exp-top"><div><h3>中青旅控股股份有限公司（央企） · 平台运营</h3></div><div class="date">2026.04 – 2026.06</div></div>
+        <div class="tags"><span class="tag">商品运营</span><span class="tag">内容设计</span><span class="tag">用户反馈</span></div>
+        <details><summary>查看详情</summary><ul>
+          <li>负责中青旅旅游行店铺精细化运营，统筹商品上架 / 调价，累计完成 50+ 旅游产品上新，根据 GMV / 客流动态调整商品。</li>
+          <li>撰写旅游产品宣传文案，输出行程海报、宣传长图等宣传物料，打磨产品卖点，优化详情页内容，提升商品曝光与转化。</li>
+          <li>监控线上产品的订单、咨询及评价数据，收集用户反馈，同步给到产品端优化旅游套餐设计，保障线上旅游产品稳定售卖。</li>
+        </ul></details>
+      </article>
+
+      <article class="exp exp-purple reveal">
+        <div class="exp-top"><div><h3>与辉同行（北京）科技有限公司 · 商品运营</h3></div><div class="date">2026.02 – 2026.04</div></div>
+        <div class="tags"><span class="tag">商品运营</span><span class="tag">货盘维护</span><span class="tag">数据复盘</span></div>
+        <details><summary>查看详情</summary><ul>
+          <li>负责商品上架前全流程准备，交叉核对商品信息、库存数量等，累计审核 1200+ 条商品，修正佣金异常等问题 80+ 处。</li>
+          <li>维护供应商货盘体系，跟进商品划线、打标签、信息变更审批等工作，累计响应调整请求 500+ 次，保障货盘流转效率与稳定。</li>
+          <li>跟进直播后商品的数据复盘，统计单品销量、点击率、转化率、库存消耗、GMV 贡献等核心指标，有效降低库存积压风险。</li>
+        </ul></details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="ai-works">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">04 / AI FILMS</span><div class="ai-title-row"><h2 class="sec-title">AI 视频创作作品</h2><div class="ai-sticker" aria-hidden="true"><img class="sticker-flower" src="assets/remote/11-35fa42908e10.jpg" alt="" loading="lazy"><img class="sticker-bfly" src="assets/remote/12-c8f77d57c8c5.jpg" alt="" loading="lazy"></div></div></div>
+    <div class="film-grid">
+      <button class="film-bubble reveal" type="button" data-title="街角日常" data-duration="30 秒" data-src="assets/remote/13-cf676d543142.jpg" data-poster="assets/remote/14-37c1010dc332.jpg" aria-label="播放《街角日常》">
+        <img src="assets/remote/14-37c1010dc332.jpg" alt="街角日常封面" loading="lazy">
+        <span class="film-play" aria-hidden="true"></span>
+        <span class="film-text"><strong class="film-title">街角日常</strong><small class="film-duration">30 秒</small></span>
+      </button>
+      <button class="film-bubble reveal" type="button" data-title="茶山 · 眼眸" data-duration="28 秒" data-src="assets/remote/15-70740f923f89.jpg" data-poster="assets/remote/16-a5bfeca4ab6c.jpg" aria-label="播放《茶山 · 眼眸》">
+        <img src="assets/remote/16-a5bfeca4ab6c.jpg" alt="茶山 · 眼眸封面" loading="lazy">
+        <span class="film-play" aria-hidden="true"></span>
+        <span class="film-text"><strong class="film-title">茶山 · 眼眸</strong><small class="film-duration">28 秒</small></span>
+      </button>
+      <button class="film-bubble reveal" type="button" data-title="荷塘采莲" data-duration="25 秒" data-src="assets/remote/17-1cbf43ec6f20.jpg" data-poster="assets/remote/18-e81ad7f7fecf.jpg" aria-label="播放《荷塘采莲》">
+        <img src="assets/remote/18-e81ad7f7fecf.jpg" alt="荷塘采莲封面" loading="lazy">
+        <span class="film-play" aria-hidden="true"></span>
+        <span class="film-text"><strong class="film-title">荷塘采莲</strong><small class="film-duration">25 秒</small></span>
+      </button>
+      <button class="film-bubble reveal" type="button" data-title="人间烟火" data-duration="20 秒" data-src="assets/remote/19-de8731edae8d.jpg" data-poster="assets/remote/20-cd108987568c.jpg" aria-label="播放《人间烟火》">
+        <img src="assets/remote/20-cd108987568c.jpg" alt="人间烟火封面" loading="lazy">
+        <span class="film-play" aria-hidden="true"></span>
+        <span class="film-text"><strong class="film-title">人间烟火</strong><small class="film-duration">20 秒</small></span>
+      </button>
+      <button class="film-bubble reveal" type="button" data-title="花环少女" data-duration="18 秒" data-src="assets/remote/21-f41dcfbd07c0.jpg" data-poster="assets/remote/22-a95d0aac35a8.jpg" aria-label="播放《花环少女》">
+        <img src="assets/remote/22-a95d0aac35a8.jpg" alt="花环少女封面" loading="lazy">
+        <span class="film-play" aria-hidden="true"></span>
+        <span class="film-text"><strong class="film-title">花环少女</strong><small class="film-duration">18 秒</small></span>
+      </button>
+      <button class="film-bubble reveal" type="button" data-title="雨夜霓虹" data-duration="18 秒" data-src="assets/remote/23-aa120921872c.jpg" data-poster="assets/remote/24-8d0350cfdb41.jpg" aria-label="播放《雨夜霓虹》">
+        <img src="assets/remote/24-8d0350cfdb41.jpg" alt="雨夜霓虹封面" loading="lazy">
+        <span class="film-play" aria-hidden="true"></span>
+        <span class="film-text"><strong class="film-title">雨夜霓虹</strong><small class="film-duration">18 秒</small></span>
+      </button>
+      <button class="film-bubble reveal" type="button" data-title="Serendipity" data-duration="14 秒" data-src="assets/remote/25-1f7c9671d929.jpg" data-poster="assets/remote/26-c3b8965376b8.jpg" aria-label="播放《Serendipity》">
+        <img src="assets/remote/26-c3b8965376b8.jpg" alt="Serendipity封面" loading="lazy">
+        <span class="film-play" aria-hidden="true"></span>
+        <span class="film-text"><strong class="film-title">Serendipity</strong><small class="film-duration">14 秒</small></span>
+      </button>
+      <button class="film-bubble reveal" type="button" data-title="夏日闲时" data-duration="13 秒" data-src="assets/remote/27-1201b583e773.jpg" data-poster="assets/remote/28-88ff7d906960.jpg" aria-label="播放《夏日闲时》">
+        <img src="assets/remote/28-88ff7d906960.jpg" alt="夏日闲时封面" loading="lazy">
+        <span class="film-play" aria-hidden="true"></span>
+        <span class="film-text"><strong class="film-title">夏日闲时</strong><small class="film-duration">13 秒</small></span>
+      </button>
+      <button class="film-bubble reveal" type="button" data-title="夜色随拍" data-duration="10 秒" data-src="assets/remote/29-3fb9a3ecf6b4.jpg" data-poster="assets/remote/30-7c12ffe1311a.jpg" aria-label="播放《夜色随拍》">
+        <img src="assets/remote/30-7c12ffe1311a.jpg" alt="夜色随拍封面" loading="lazy">
+        <span class="film-play" aria-hidden="true"></span>
+        <span class="film-text"><strong class="film-title">夜色随拍</strong><small class="film-duration">10 秒</small></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <img class="project-vine" src="assets/remote/31-c090c5d9da58.jpg" alt="" aria-hidden="true" loading="lazy">
+    <div class="sec-head reveal"><span class="sec-no">05 / SELECTED PROJECT</span><h2 class="sec-title">精选项目</h2><p class="sec-note">全国管理案例精英赛全国季军项目，聚焦旧纺织品回收企业的数字化转型路径。</p></div>
+
+    <article class="case reveal">
+      <h3>循环赋能 · 衣启新生 —— 杭州解衣环保高值化破局之路</h3>
+      <div class="case-meta"><span><b>时间：</b>2026.09</span><span><b>角色：</b>核心成员</span><span><b>团队：</b>6 人</span><span><b>类型：</b>商业案例分析 / 数字化转型方案</span><span><b>成果：</b>全国管理案例精英赛 · 季军</span></div>
+      <div class="tags"><span class="tag">商业案例分析</span><span class="tag">数字化转型</span><span class="tag">SWOT</span><span class="tag">G-TOE</span><span class="tag">用户调研</span></div>
+      <details><summary>查看详情</summary>
+        <div class="case-grid">
+          <div class="case-block"><h4>背景</h4><p>杭州解衣环保主营旧纺织品回收、分拣再利用，但回收点分散、数据未打通，运营成本较高，规模化扩张受限。</p></div>
+          <div class="case-block"><h4>问题</h4><p>企业数字化基础较弱，重资产投放智能回收柜成本过高，需要兼顾资源约束和落地可行性。</p></div>
+          <div class="case-block"><h4>我的分工</h4><p>负责行业与竞品调研、现状诊断、数字化路径设计及报告、PPT 撰写，并参与答辩；财务、风险和社会效益模块由队友完成。</p></div>
+          <div class="case-block"><h4>推进过程</h4><p>通过 SWOT、G-TOE 模型梳理问题，形成“轻试点起步、渐进式人机协同”的方案，再完成报告、PPT 与团队校验。</p></div>
+        </div>
+      </details>
+    </article>
+  </div>
+</section>
+
+<section id="travel">
+  <div class="wrap">
+    <div class="travel-head reveal">
+      <span class="sec-no">06 / TRAVEL FOOTPRINTS</span>
+      <div class="travel-title-row"><h2>我的旅行足迹</h2><img class="travel-bridge" src="assets/remote/32-14c4b675c59e.jpg" alt="" aria-hidden="true" loading="lazy"></div>
+    </div>
+    <div class="travel-carousel reveal">
+      <div class="travel-viewport" id="travelViewport" tabindex="0" aria-label="旅行足迹横向画廊，可左右滑动浏览">
+      <article class="travel-card">
+        <img src="assets/remote/33-4dfeb048bd40.jpg" alt="平遥" loading="lazy">
+        <div class="travel-city">平遥</div>
+      </article>
+      <article class="travel-card">
+        <img src="assets/remote/34-1c95a7dc7187.jpg" alt="太原" loading="lazy">
+        <div class="travel-city">太原</div>
+      </article>
+      <article class="travel-card">
+        <img src="assets/remote/35-daf5986dfdf0.jpg" alt="桂林" loading="lazy">
+        <div class="travel-city">桂林</div>
+      </article>
+      <article class="travel-card">
+        <img src="assets/remote/36-13556709d32d.jpg" alt="青海" loading="lazy">
+        <div class="travel-city">青海</div>
+      </article>
+      <article class="travel-card">
+        <img src="assets/remote/37-146b778fc37a.jpg" alt="张掖" loading="lazy">
+        <div class="travel-city">张掖</div>
+      </article>
+      <article class="travel-card">
+        <img src="assets/remote/38-abb8ace5298b.jpg" alt="呼和浩特" loading="lazy">
+        <div class="travel-city">呼和浩特</div>
+      </article>
+      <article class="travel-card">
+        <img src="assets/remote/39-73fa071ba2ee.jpg" alt="香港" loading="lazy">
+        <div class="travel-city">香港</div>
+      </article>
+      <article class="travel-card">
+        <img src="assets/remote/40-881317d11a4f.jpg" alt="哈尔滨" loading="lazy">
+        <div class="travel-city">哈尔滨</div>
+      </article>
+      <article class="travel-card">
+        <img src="assets/remote/41-3b0326091af2.jpg" alt="长沙" loading="lazy">
+        <div class="travel-city">长沙</div>
+      </article>
+      <article class="travel-card">
+        <img src="assets/remote/42-8defffa40aba.jpg" alt="杭州" loading="lazy">
+        <div class="travel-city">杭州</div>
+      </article>
+      <article class="travel-card">
+        <img src="assets/remote/43-d119a0f64ba9.jpg" alt="兰州" loading="lazy">
+        <div class="travel-city">兰州</div>
+      </article>
+      <article class="travel-card">
+        <img src="assets/remote/44-a31544e65add.jpg" alt="成都" loading="lazy">
+        <div class="travel-city">成都</div>
+      </article>
+      <article class="travel-card">
+        <img src="assets/remote/45-03826cac772d.jpg" alt="澳门" loading="lazy">
+        <div class="travel-city">澳门</div>
+      </article>
+      <article class="travel-card">
+        <img src="assets/remote/46-5e44bd9e7672.jpg" alt="潮汕" loading="lazy">
+        <div class="travel-city">潮汕</div>
+      </article>
+      </div>
+      <p class="travel-hint">左右滑动或横向滚轮查看更多足迹</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:34px"><span class="sec-no">07 / ABOUT</span><h2 class="sec-title">关于我</h2></div>
+    <div class="about-stack">
+      <div class="about-block reveal">
+        <h3>专业技能</h3>
+        <div class="skill-group">
+          <h4>数据与分析</h4>
+          <div class="tool-list">
+            <span>Excel 报表</span><span>数据透视</span><span>数据复盘</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>内容与设计</h4>
+          <div class="tool-list">
+            <span>PS</span><span>即梦</span><span>ChatGPT</span><span>剪映</span><span>Kimi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-block reveal">
+        <h3>综合能力</h3>
+        <div class="skill-group">
+          <h4>业务协作</h4>
+          <div class="soft-tags">
+            <span>用户共情</span><span>跨部门协同</span><span>流程闭环</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>我的性格</h4>
+          <div class="soft-tags">
+            <span>乐观</span><span>抗压能力强</span><span>有责任心</span><span>爱加班</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <img class="contact-portrait" src="assets/remote/47-56dea1c2ed10.jpg" alt="樊萱证件照" loading="lazy">
+    <span class="sec-no">08 / CONTACT</span>
+    <h2>期待与运营团队交流</h2>
+    <p>如果你正在寻找电商方向的运营候选人，欢迎通过以下方式联系我。</p>
+    <div class="contact-layout">
+      <div class="contact-cards">
+        <a class="contact-card" href="tel:13569161848">📞 13569161848</a>
+        <a class="contact-card" href="mailto:1296958734@qq.com">✉️ 1296958734@qq.com</a>
+      </div>
+      <div class="lily-wrap" aria-hidden="true">
+        <img class="lily-flower" src="assets/remote/48-45ad4a23d67f.jpg" alt="带枝叶的透明百合" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">作品</div>
+      <button class="modal-close" id="modalClose" type="button" aria-label="关闭视频">×</button>
+    </div>
+    <video class="modal-video" id="modalVideo" controls playsinline preload="metadata"></video>
+  </div>
+</div>
+
+</main>
+<footer><div class="wrap">© 2026 樊萱 · 个人作品集｜电商运营方向</div></footer>
+
+<script>
+(function(){
+  const ua=navigator.userAgent.toLowerCase();
+  const isWeChat=/micromessenger/.test(ua);
+  const guide=document.getElementById('wechatGuide');
+  if(isWeChat&&guide){
+    guide.classList.add('show');
+    document.body.classList.add('wechat-open');
+  }
+})();
+const nav=document.getElementById('nav'),menu=document.getElementById('menu'),links=document.getElementById('navlinks');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+menu.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const v=document.querySelector('.hero-video');
+const play=()=>v.play().catch(()=>{document.addEventListener('pointerdown',()=>v.play().catch(()=>{}),{once:true})});
+if(v.readyState>=2)play();else v.addEventListener('loadeddata',play,{once:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&v.paused)play()});
+
+const videoModal=document.getElementById('videoModal');
+const modalVideo=document.getElementById('modalVideo');
+const modalTitle=document.getElementById('modalTitle');
+const modalClose=document.getElementById('modalClose');
+function closeVideo(){
+  videoModal.classList.remove('open');
+  modalVideo.pause();
+  modalVideo.removeAttribute('src');
+  modalVideo.load();
+  document.body.style.overflow='';
+}
+document.querySelectorAll('.film-bubble').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    modalTitle.textContent=btn.dataset.title+' · '+btn.dataset.duration;
+    modalVideo.src=btn.dataset.src;
+    modalVideo.poster=btn.dataset.poster;
+    videoModal.classList.add('open');
+    document.body.style.overflow='hidden';
+    modalVideo.play().catch(()=>{});
+  });
+});
+modalClose.addEventListener('click',closeVideo);
+videoModal.addEventListener('click',e=>{if(e.target===videoModal)closeVideo()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&videoModal.classList.contains('open'))closeVideo()});
+
+/* ===== 旅行足迹：手动横向画廊，不自动播放、不循环、不强制居中 ===== */
+const travelViewport=document.getElementById('travelViewport');
+if(travelViewport){
+  const updateTravelUI=()=>{
+    const center=travelViewport.scrollLeft+travelViewport.clientWidth/2;
+    let nearest=null,nearestDistance=Infinity;
+    travelViewport.querySelectorAll('.travel-card').forEach(card=>{
+      const cardCenter=card.offsetLeft+card.offsetWidth/2;
+      const distance=Math.abs(cardCenter-center);
+      if(distance<nearestDistance){nearestDistance=distance;nearest=card}
+      card.classList.remove('is-center');
+    });
+    if(nearest)nearest.classList.add('is-center');
+  };
+  travelViewport.addEventListener('scroll',updateTravelUI,{passive:true});
+  window.addEventListener('resize',updateTravelUI);
+  const travelResizeObserver=new ResizeObserver(updateTravelUI);
+  travelResizeObserver.observe(travelViewport);
+  updateTravelUI();
+
+  let dragStartX=0,dragStartScroll=0,isDragging=false,moved=false;
+  travelViewport.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    isDragging=true;moved=false;dragStartX=e.clientX;dragStartScroll=travelViewport.scrollLeft;
+    travelViewport.classList.add('dragging');
+    travelViewport.setPointerCapture(e.pointerId);
+  });
+  travelViewport.addEventListener('pointermove',e=>{
+    if(!isDragging)return;
+    const delta=e.clientX-dragStartX;
+    if(Math.abs(delta)>4)moved=true;
+    travelViewport.scrollLeft=dragStartScroll-delta;
+  });
+  const endDrag=e=>{
+    if(!isDragging)return;
+    isDragging=false;
+    travelViewport.classList.remove('dragging');
+    try{travelViewport.releasePointerCapture(e.pointerId)}catch(_){}
+  };
+  travelViewport.addEventListener('pointerup',endDrag);
+  travelViewport.addEventListener('pointercancel',endDrag);
+  travelViewport.addEventListener('click',e=>{
+    if(moved){e.preventDefault();e.stopPropagation();moved=false}
+  },true);
+
+  travelViewport.addEventListener('wheel',e=>{
+    if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+    const max=travelViewport.scrollWidth-travelViewport.clientWidth;
+    const canScroll=max>0&&((e.deltaY>0&&travelViewport.scrollLeft<max-1)||(e.deltaY<0&&travelViewport.scrollLeft>1));
+    if(!canScroll)return;
+    e.preventDefault();
+    travelViewport.scrollLeft+=e.deltaY*(e.deltaMode===1?16:1);
+  },{passive:false});
+
+}
+
+const heroVideo=document.getElementById('heroVideo');
+const heroPoster=document.querySelector('.hero-poster');
+if(heroVideo){
+  heroVideo.muted=true;
+  heroVideo.defaultMuted=true;
+  heroVideo.setAttribute('muted','');
+  heroVideo.setAttribute('playsinline','');
+  heroVideo.setAttribute('webkit-playsinline','');
+  const showVideo=()=>{heroVideo.classList.add('ready');};
+  const tryPlay=()=>{
+    const promise=heroVideo.play();
+    if(promise&&promise.then){
+      promise.then(showVideo).catch(()=>{});
+    }
+  };
+  heroVideo.addEventListener('playing',showVideo);
+  heroVideo.addEventListener('click',e=>e.preventDefault());
+  heroVideo.addEventListener('contextmenu',e=>e.preventDefault());
+  heroVideo.addEventListener('loadeddata',tryPlay);
+  heroVideo.addEventListener('canplay',tryPlay);
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden&&heroVideo.paused)tryPlay();
+  });
+  window.addEventListener('pageshow',tryPlay);
+  tryPlay();
+  setTimeout(tryPlay,500);
+  setTimeout(tryPlay,1500);
+  setTimeout(tryPlay,3000);
+}
+</script>
+</body>
+</html>
